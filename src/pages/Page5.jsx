@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { CARDS } from "../data/cards";
-import { fakeProgress } from "../data/fakeProgress";
 import { formatDate } from "../utils/dates";
 import AlbumCard from "../components/AlbumCard";
 import StreakChip from "../components/StreakChip";
 import "./Page5.scss";
 
 function Page5({
-  streak = fakeProgress.streak,
-  collectedIds = fakeProgress.collectedIds,
-  journal = fakeProgress.journal,
+  streak = 0,
+  collectedIds = [],
+  journal = [],
   onGoToDraw,
 }) {
   const [openCard, setOpenCard] = useState(null);

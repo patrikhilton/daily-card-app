@@ -1,9 +1,8 @@
 import { CARDS } from "../data/cards";
-import { fakeProgress } from "../data/fakeProgress";
 import JournalEntry from "../components/JournalEntry";
 import "./Page6.scss";
 
-function Page6({ journal = fakeProgress.journal, onGoToDraw }) {
+function Page6({ journal = [], onGoToDraw }) {
   const entries = [...journal].sort((a, b) => b.date.localeCompare(a.date));
   const count = entries.length;
   const hasNoNotes = count > 0 && entries.every((entry) => !entry.text);
