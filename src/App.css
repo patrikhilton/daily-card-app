@@ -14,9 +14,10 @@
 .app-title {
   margin: 0;
   font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; /* ancient, decorative letters */
-  font-size: 40px; /* phone */
+  font-size: clamp(28px, 9vw, 40px); /* phone: grows with the screen width (9% of it), never smaller than 28px or bigger than 40px */
   font-weight: 700;
   line-height: 1.1;
+  white-space: nowrap; /* "Tarot 22" always stays on one line */
   letter-spacing: 0.04em; /* a little space between letters, like carved text */
   color: #D4AF37; /* gold = special (same as $gold) */
   text-shadow: 0 0 12px rgba(212, 175, 55, 0.35); /* soft gold glow, like candlelight */

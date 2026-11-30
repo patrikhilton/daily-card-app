@@ -1,4 +1,5 @@
 @use "../styles/variables" as *;
+@use "../styles/mixins" as *; // tablet / desktop screen-size rules
 
 // Profile button + menu (top right, next to "Tarot 22")
 .profile {
@@ -10,7 +11,7 @@
     display: flex;
     align-items: center; // lines everything up in the middle
     gap: 8px; // space between circle, name and arrow
-    padding: 4px 14px 4px 4px; // less space on the left, so the circle sits near the edge
+    padding: 4px; // phone: only the round letter shows, so the same small space all round
     background: $plum; // plum = a box
     border: 1.5px solid $lavender; // lavender = you can tap this
     border-radius: 999px; // very round = pill shape
@@ -27,6 +28,11 @@
       outline: 2px solid $gold; // visible ring when using the keyboard (Tab key)
       outline-offset: 2px;
     }
+
+    // Tablet and laptop: room for the name, so the pill gets wider on the right
+    @include tablet {
+      padding: 4px 14px 4px 4px;
+    }
   }
 
   // The round letter "Q" inside the button
@@ -42,6 +48,26 @@
     font-family: $font-heading;
     font-size: 16px;
     font-weight: bold;
+  }
+
+  // Name and arrow: hidden on phones (too little space next to "Tarot 22"),
+  // shown from tablet size. Screen readers still read the name on phones.
+  &__name,
+  &__chevron {
+    position: absolute; // phone: taken out of the row...
+    width: 1px;
+    height: 1px;
+    overflow: hidden; // ...and shrunk to nothing, so it is invisible but still read aloud
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+
+    @include tablet {
+      position: static; // tablet and laptop: back in the row, normal size
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
   }
 
   &__name {
