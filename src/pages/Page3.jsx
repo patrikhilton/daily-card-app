@@ -32,6 +32,18 @@ function Page3({ username, collected, total, streak, onDraw }) {
           {getTimeGreeting()}, <span className="draw__username">{username}</span>!
         </h2>
         <p className="draw__date">{dateText}</p>
+
+        {/* "How it works": a short introduction for the player.
+            <details> opens and closes when tapped (no JavaScript needed).
+            It starts open for a new player (no cards yet), and closed after that. */}
+        <details className="draw__intro" open={collected === 0}>
+          <summary className="draw__intro-title">How it works</summary>
+          <ol className="draw__intro-steps">
+            <li>Pick one card below. You get one new card each day.</li>
+            <li>Read its calm message and answer one small question in your journal.</li>
+            <li>Come back tomorrow to grow your streak 🔥 and collect all {total} cards.</li>
+          </ol>
+        </details>
       </div>
 
       {/* Cards, button and hint: in the middle, above the album */}

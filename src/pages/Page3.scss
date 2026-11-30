@@ -44,6 +44,35 @@
     color: $lavender;
   }
 
+  // "How it works" box under the date
+  &__intro {
+    max-width: 420px; // not too wide, easy to read
+    margin: 16px auto 0; // space above, in the middle on phones
+    padding: 10px 14px;
+    background: $plum;
+    border-radius: 8px;
+    text-align: left; // numbered steps read better from the left
+  }
+
+  &__intro-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: $gold; // gold = "tap me"
+    cursor: pointer; // hand cursor: it opens and closes
+  }
+
+  &__intro-steps {
+    margin: 8px 0 0;
+    padding-left: 20px; // room for the numbers 1. 2. 3.
+    font-size: 14px;
+    line-height: 1.5;
+    color: $cream;
+
+    li + li {
+      margin-top: 4px; // small space between the steps
+    }
+  }
+
   &__deck {
     grid-area: deck;
     margin: 16px 0; // extra space above (greeting) and below (album boxes) the cards
@@ -176,6 +205,10 @@
 
     &__deck {
       text-align: center; // cards, button and hint in the middle of the page
+    }
+
+    &__intro {
+      margin-left: 0; // on bigger screens the box sits on the left, under the date
     }
 
     &__title {

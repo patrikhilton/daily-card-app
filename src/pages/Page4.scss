@@ -97,9 +97,25 @@
     }
   }
 
+  // Top row: date on the left, badge on the right
+  &__top {
+    display: flex;
+    justify-content: space-between; // date left, badge right
+    align-items: center;
+    gap: 8px;
+  }
+
+  // "Your card for Monday 30 November"
+  &__date {
+    margin: 0;
+    font-size: 14px;
+    color: $lavender; // soft colour: useful info, not the main thing
+    text-align: left;
+  }
+
   // "New card · 13 / 22": gold pill, top right
   &__badge {
-    align-self: flex-end; // pushes it to the right
+    flex-shrink: 0; // the badge never gets squeezed smaller
     margin: 0;
     padding: 4px 14px;
     background: $gold; // gold = reward
