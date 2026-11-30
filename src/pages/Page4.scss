@@ -221,6 +221,13 @@
     text-align: left;
   }
 
+  // "Want to change it? ..." under the Saved button
+  &__saved-hint {
+    margin: 0;
+    font-size: 13px;
+    color: $lavender; // soft colour: a friendly tip, not an alarm
+  }
+
   // "Read more about this card": opens and closes (<details>)
   &__more {
     padding: 12px 16px;

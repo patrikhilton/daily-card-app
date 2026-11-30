@@ -137,6 +137,12 @@ function Page4({ cardId, collected, total, savedText, onSaveJournal }) {
         <button className="result__save" type="submit">
           {saved ? 'Saved ✓' : 'Save to journal'}
         </button>
+        {/* After saving: tell the player she can still change her line today */}
+        {saved && (
+          <p className="result__saved-hint">
+            Want to change it? Tap your line, edit it, and save again.
+          </p>
+        )}
       </form>
 
       {/* Read more: opens and closes when tapped */}
