@@ -6,6 +6,7 @@
 .draw {
   display: grid;
   gap: 16px;
+  grid-template-columns: minmax(0, 1fr); // one column that never gets wider than the screen
   grid-template-areas:
     "greeting"
     "deck"
@@ -136,8 +137,9 @@
   }
 
   &__card-back {
-    width: 105px; // phone: 3 cards + gaps still fit on a small screen
-    height: 165px; // tarot card shape: taller than wide
+    flex: 0 1 105px; // phone: 105px wide, but may shrink on very small screens so the page never gets too wide
+    min-width: 0; // allows the shrinking
+    aspect-ratio: 105 / 165; // tarot card shape (taller than wide): the height follows the width
     display: flex;
     align-items: center;
     justify-content: center;
@@ -268,8 +270,7 @@
     }
 
     &__card-back {
-      width: 160px;
-      height: 250px;
+      flex-basis: 160px; // bigger cards (the height follows: about 250px)
       font-size: 64px; // bigger ★
     }
   }
