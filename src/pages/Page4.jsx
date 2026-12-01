@@ -20,6 +20,15 @@ function Page4({ cardId, collected, total, savedText, onSaveJournal }) {
   const [saved, setSaved] = useState(savedText !== '') // already saved earlier today?
   const [error, setError] = useState('') // message when the box is empty
 
+  // Today's date, e.g. "Monday 30 November" (the card on this page is always today's card).
+  // Worked out once, when the page opens: useState(() => ...) runs the function only one time.
+  const [dateText] = useState(() => {
+    const now = new Date()
+    const weekday = now.toLocaleDateString('en-GB', { weekday: 'long' }) // "Monday"
+    const month = now.toLocaleDateString('en-GB', { month: 'long' }) // "November"
+    return `${weekday} ${now.getDate()} ${month}`
+  })
+
   // "Read more about this card"
   const [moreOpen, setMoreOpen] = useState(false) // is the Read more section open?
   const [traditional, setTraditional] = useState(null) // the card's details from the tarot API
@@ -79,10 +88,13 @@ function Page4({ cardId, collected, total, savedText, onSaveJournal }) {
         </div>
       )}
 
-      {/* Reward badge, top right */}
-      <p className="result__badge">
-        New card · {collected} / {total}
-      </p>
+      {/* Top row: today's date on the left, reward badge on the right */}
+      <div className="result__top">
+        <p className="result__date">Your card for {dateText}</p>
+        <p className="result__badge">
+          New card · {collected} / {total}
+        </p>
+      </div>
 
       {/* The turned-over card */}
       <div className="result__card">
@@ -125,6 +137,12 @@ function Page4({ cardId, collected, total, savedText, onSaveJournal }) {
         <button className="result__save" type="submit">
           {saved ? 'Saved ✓' : 'Save to journal'}
         </button>
+        {/* After saving: tell the player she can still change her line today */}
+        {saved && (
+          <p className="result__saved-hint">
+            Want to change it? Tap your line, edit it, and save again.
+          </p>
+        )}
       </form>
 
       {/* Read more: opens and closes when tapped */}
