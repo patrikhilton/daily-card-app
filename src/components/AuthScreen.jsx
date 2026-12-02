@@ -122,8 +122,12 @@ const AuthScreen = ({ onLoginSuccess }) => {
             {/* 1. Welcome Screen */}
             {view === 'welcome' && (
                 <section className="auth-screen__welcome">
-                    <div className="auth-screen__logo-card" aria-hidden="true" />
-                    <h1 className="auth-screen__title">Tarot 22 Daily Card</h1>
+                    <img
+                        className="auth-screen__logo-card"
+                        src="/cards/ar17.jpg"
+                        alt=""
+                    />
+                    <h1 className="auth-screen__title">Tarot 22</h1>
                     <p className="auth-screen__subtitle">One calm minute, just for you</p>
                     <p className="auth-screen__promise">
                         22 cards <span>.</span> 22 days <span>.</span> 1 minute a day
