@@ -46,7 +46,7 @@ const AuthScreen = ({ onLoginSuccess }) => {
         }
 
         //Get Registered Users
-        const usersList = JSON.parse(localStorage.getItem('mummy_users_db')) || [];
+        const usersList = JSON.parse(localStorage.getItem('tarot22_users_db')) || [];
         const normalizedEmail = email.trim().toLowerCase();
 
         if (view === 'signup') {
@@ -79,7 +79,7 @@ const AuthScreen = ({ onLoginSuccess }) => {
                 password: password,
             };
             usersList.push(newUser);
-            localStorage.setItem('mummy_users_db', JSON.stringify(usersList));
+            localStorage.setItem('tarot22_users_db', JSON.stringify(usersList));
 
             //Update about login to App.jsx
             if (onLoginSuccess) {
