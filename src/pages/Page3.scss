@@ -1,0 +1,277 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *; // the tablet / desktop screen-size rules (Tharanga moved them here)
+
+// Page 3: Home / Draw
+// One column on all screens: greeting, the cards in the middle, then album + streak
+.draw {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr); // one column that never gets wider than the screen
+  grid-template-areas:
+    "greeting"
+    "deck"
+    "stats";
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  text-align: center;
+
+  // (The profile button styles moved to components/ProfileMenu.scss)
+
+  &__greeting {
+    grid-area: greeting;
+  }
+
+  // "Good morning, Qiqi!": clean and neat (Inter, a simple modern font),
+  // so it looks different from the fancy gold "Tarot 22" title above
+  &__title {
+    margin: 0;
+    font-family: $font-body; // Inter: plain, tidy letters
+    font-size: 22px;
+    font-weight: 500; // medium, not too heavy
+    line-height: 1.2;
+    letter-spacing: -0.01em; // letters slightly closer = neater
+    color: $cream; // cream, not gold, so it doesn't compete with the title
+  }
+
+  &__username {
+    color: $lavender; // the name stands out softly
+  }
+
+  &__date {
+    margin: 4px 0 0;
+    font-family: $font-body; // simple, clean text
+    font-size: 13px; // small and calm, written exactly as typed: "Wednesday 18 November 2026"
+    color: $lavender;
+  }
+
+  // "How it works": a light, see-through box in the middle, above the cards
+  &__intro {
+    max-width: 560px;
+    margin: 0 auto 20px; // in the middle, space below (before the instruction)
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12); // thin soft line, no heavy colour block
+    border-radius: 14px;
+  }
+
+  // The "How it works ⌄" line you tap to open / close
+  &__intro-title {
+    list-style: none; // hide the browser's own ▶ triangle...
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em; // letters a bit apart = calm, elegant
+    text-transform: uppercase;
+    color: $lavender;
+    cursor: pointer; // hand cursor: it opens and closes
+
+    &::-webkit-details-marker {
+      display: none; // ...also in Safari
+    }
+
+    // Our own small arrow after the text: points down when closed, up when open
+    &::after {
+      content: " ⌄";
+    }
+  }
+
+  &__intro[open] &__intro-title::after {
+    content: " ⌃";
+  }
+
+  // The 3 steps: stacked on phones, side by side from tablet size
+  &__intro-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0; // no browser numbers: we draw our own gold circles
+    list-style: none;
+  }
+
+  &__intro-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: $cream;
+    text-align: left;
+  }
+
+  // Gold number in a circle
+  &__intro-number {
+    flex-shrink: 0; // the circle never gets squashed
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center; // number exactly in the middle
+    border: 1px solid $gold;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 600;
+    color: $gold;
+  }
+
+  &__deck {
+    grid-area: deck;
+    margin: 16px 0; // extra space above (greeting) and below (album boxes) the cards
+  }
+
+  // Instruction above the cards: "Take a slow breath..."
+  &__instruction {
+    margin: 0 0 20px; // space between the instruction and the cards
+    font-family: "Cormorant Garamond", Georgia, serif; // same calm old-book style as the tagline
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.4;
+    color: $cream; // easy to read on navy
+    text-align: center; // always in the middle, above the cards
+  }
+
+  // The 3 face-down cards in a row
+  &__cards {
+    display: flex; // puts the 3 cards side by side in a row
+    justify-content: center; // keeps the row in the middle of the screen
+    gap: 8px; // space between the cards
+    margin-bottom: 16px; // space between the cards and the button
+  }
+
+  &__card-back {
+    flex: 0 1 105px; // phone: 105px wide, but may shrink on very small screens so the page never gets too wide
+    min-width: 0; // allows the shrinking
+    aspect-ratio: 105 / 165; // tarot card shape (taller than wide): the height follows the width
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px; // the ★
+    color: $gold;
+    background: $plum;
+    border: 2px solid $gold;
+    border-radius: 12px;
+    padding: 0; // the card is a <button>: remove the browser's button padding
+    font-family: inherit; // ...and its default font
+    cursor: pointer; // hand cursor: "you can pick this card"
+
+    &:focus-visible {
+      outline: 2px solid $lavender; // ring when chosen with the Tab key
+      outline-offset: 4px;
+    }
+    transition: transform 0.25s ease, box-shadow 0.25s ease; // smooth change, not a jump
+
+    // Hover effect "lift and glow": the card rises, grows and glows gold
+    &:hover {
+      transform: translateY(-10px) scale(1.1); // up 10px and 10% bigger
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); // soft gold glow ($gold)
+    }
+
+    // People who turn off animations on their computer get no movement
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    color: $navy;
+    background: $gold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  &__hint {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: $lavender;
+  }
+
+  &__stats {
+    grid-area: stats;
+    display: flex;
+    gap: 8px;
+  }
+
+  &__box {
+    flex: 1;
+    margin: 0;
+    padding: 10px;
+    background: $plum;
+    border-radius: 8px;
+  }
+
+  // Album progress: "Album 8 / 22", bar, "14 new cards left"
+  &__album-text {
+    margin: 0;
+    color: $gold; // gold = important info
+  }
+
+  &__progress {
+    height: 6px; // thin bar
+    margin: 8px 0; // space above and below the bar
+    background: $navy; // empty part of the bar
+    border-radius: 3px; // round ends
+    overflow: hidden; // keeps the gold part inside the round ends
+  }
+
+  &__progress-fill {
+    height: 100%; // same height as the bar
+    background: $gold; // filled part of the bar
+  }
+
+  &__album-left {
+    margin: 0;
+    font-size: 14px;
+    color: $lavender; // lavender = less important info
+  }
+
+  // Streak: "🔥 3 days in a row" + a small reminder
+  &__streak-text {
+    margin: 0;
+    font-size: 18px; // a bit bigger: it's a reward
+    color: $gold; // gold = important info
+  }
+
+  &__streak-hint {
+    margin: 4px 0 0; // small space above
+    font-size: 14px;
+    color: $lavender; // lavender = less important info
+  }
+
+  // Tablet and desktop: text on the left, cards stay in the middle
+  @include tablet {
+    text-align: left;
+
+    &__deck {
+      text-align: center; // cards, button and hint in the middle of the page
+    }
+
+    // Steps side by side on bigger screens, each one a small column
+    &__intro-steps {
+      flex-direction: row;
+      gap: 16px;
+    }
+
+    &__intro-step {
+      flex: 1; // 3 equal columns
+      flex-direction: column; // circle on top, text under it
+      text-align: center;
+      gap: 6px;
+    }
+
+    &__title {
+      font-size: 24px; // a little bigger on larger screens
+    }
+
+    // Bigger cards on tablet and laptop, where there is more space
+    &__cards {
+      gap: 20px; // more space between the cards
+    }
+
+    &__card-back {
+      flex-basis: 160px; // bigger cards (the height follows: about 250px)
+      font-size: 64px; // bigger ★
+    }
+  }
+}
