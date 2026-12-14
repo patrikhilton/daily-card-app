@@ -1,7 +1,8 @@
 // Our own texts for the 22 Major Arcana cards, written by the team for tired parents.
 // The key (e.g. "ar17") is the same id as in cards.js and in the tarot API.
 // - short: one simple line under the card (gold)
-// - question: the "Pause and think" question (reflection, not fortune-telling)
+// - question: the "Pause and think" question (reflection, not fortune-telling).
+//   Written so anyone can answer it, with or without children (teacher's feedback).
 // - more: a longer, easy explanation, shown under "Read more about this card"
 
 export const READINGS = {
@@ -12,12 +13,12 @@ export const READINGS = {
   },
   ar01: {
     short: 'You already have what you need',
-    question: 'Which of your strengths helped your family today?',
+    question: 'Which of your strengths helped you or someone else today?',
     more: 'The Magician has all the tools on the table and knows how to use them. This card reminds you that you already have skills, patience and love to work with. You solve little problems every day, often without noticing.',
   },
   ar02: {
     short: 'Trust your quiet inner voice',
-    question: 'What is your gut feeling telling you about your child right now?',
+    question: 'What is your gut feeling telling you right now?',
     more: 'The High Priestess sits in calm silence and listens. She stands for intuition, the knowing that comes without words. Parents often know more than they think. When advice from everywhere feels too much, listen to your own quiet voice.',
   },
   ar03: {
@@ -57,7 +58,7 @@ export const READINGS = {
   },
   ar10: {
     short: 'Seasons change, and so will this',
-    question: 'Which hard phase with your child has already passed?',
+    question: 'Which hard phase in your life has already passed?',
     more: 'The Wheel of Fortune keeps turning: good times and hard times come and go. Sleepless nights, picky eating and big feelings are often phases. Remembering that "this too will change" can make a hard day feel lighter.',
   },
   ar11: {
@@ -67,7 +68,7 @@ export const READINGS = {
   },
   ar12: {
     short: 'Pause and see it differently',
-    question: "How might your child see today's problem?",
+    question: "How might someone else see today's problem?",
     more: 'The Hanged Man hangs upside down, calm, seeing the world from a new angle. Sometimes stopping and looking at a problem differently helps more than pushing harder. Try seeing the situation through your child\'s eyes.',
   },
   ar13: {
@@ -112,7 +113,7 @@ export const READINGS = {
   },
   ar21: {
     short: "Look how far you've come",
-    question: 'What are you proud of as a parent this month?',
+    question: 'What are you proud of this month?',
     more: "The World is the last card: a journey completed and a moment to celebrate. Take a moment to see how far you and your family have come. You have done more than you think, and you deserve to feel proud.",
   },
 }

@@ -227,6 +227,31 @@ const AuthScreen = ({ onLoginSuccess }) => {
                                     )}
                                 </button>
                             </div>
+
+                            {/* Show Password Requirment & Color Line */}
+                            {view === 'signup' && (
+                                <div className="auth-screen__pw-hint">
+                                    <div className={`auth-screen__pw-text ${password.length >= 6 ? 'is-complete' : ''}`}>
+                                        <span>At least 6 characters</span>
+                                        <span>{password.length}/6</span>
+                                    </div>
+
+                                    <div className="auth-screen__pw-track">
+                                        <div
+                                            className={`auth-screen__pw-bar ${
+                                                password.length === 0 ? ''
+                                                : password.length < 4 ? 'is-weak'
+                                                : password.length < 6 ? 'is-medium'
+                                                : 'is-strong'
+                                            }`}
+                                        >
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            )}
+
                         </div>
 
                         {/* Confirm Passwrd Field with Eye */}
