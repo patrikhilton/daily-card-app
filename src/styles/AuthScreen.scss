@@ -245,11 +245,18 @@
         font-size: 0.78rem;
         line-height: 18px;
         color: $color-lavender-muted;
-        transition: color 0.3 ease;
+        transition: color 0.3s ease;
 
         &.is-complete {
             color: $cream;
         }
+    }
+
+    &__pw-count {
+        display: inline-block;
+        min-width: 2ch;
+        text-align: right;
+        font-variant-numeric: tabular-nums; // Assigns an equal width to all digits
     }
 
     &__pw-track {
@@ -278,8 +285,8 @@
 
         &.is-strong {
             width: 100%;
-            background-color: #34d399;
-            box-shadow: 0 0 8px rgba(52, 211, 153, 0.35);
+            background-color: $emerald-green;
+            box-shadow: 0 0 8px rgba($emerald-green, 0.35);
         }
     }
 }

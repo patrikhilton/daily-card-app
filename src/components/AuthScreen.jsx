@@ -229,7 +229,10 @@ const AuthScreen = ({ onLoginSuccess }) => {
                                 <div className="auth-screen__pw-hint">
                                     <div className={`auth-screen__pw-text ${password.length >= 6 ? 'is-complete' : ''}`}>
                                         <span>At least 6 characters</span>
-                                        <span>{password.length}/6</span>
+                                        <span>
+                                            Your Password Length is: {' '}
+                                            <span className="auth-screen__pw-count">{password.length}</span>
+                                        </span>
                                     </div>
 
                                     <div className="auth-screen__pw-track">
